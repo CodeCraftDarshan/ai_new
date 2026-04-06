@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraQC | Global Triage Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary": "#2d5c9d",
+                "surface-container-low": "#f3f3f5",
+                "primary-container": "#0070eb",
+                "error": "#ba1a1a",
+                "on-secondary-container": "#636264",
+                "surface-variant": "#e2e2e4",
+                "surface": "#f9f9fb",
+                "tertiary-fixed": "#d6e3ff",
+                "on-surface-variant": "#414755",
+                "primary-fixed": "#d8e2ff",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed": "#e4e2e4",
+                "primary-fixed-dim": "#adc6ff",
+                "surface-container-highest": "#e2e2e4",
+                "inverse-primary": "#adc6ff",
+                "on-error-container": "#93000a",
+                "on-tertiary-container": "#fefcff",
+                "tertiary-fixed-dim": "#a9c7ff",
+                "secondary-fixed-dim": "#c8c6c8",
+                "on-secondary-fixed-variant": "#474649",
+                "on-tertiary-fixed": "#001b3d",
+                "tertiary-container": "#4975b8",
+                "on-primary-fixed-variant": "#004493",
+                "on-primary-fixed": "#001a41",
+                "secondary": "#5f5e60",
+                "error-container": "#ffdad6",
+                "surface-tint": "#005bc1",
+                "on-surface": "#1a1c1d",
+                "on-secondary-fixed": "#1b1b1d",
+                "secondary-container": "#e2dfe1",
+                "inverse-on-surface": "#f0f0f2",
+                "on-background": "#1a1c1d",
+                "primary": "#0058bc",
+                "surface-container": "#eeeef0",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f9f9fb",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#0e4686",
+                "outline-variant": "#c1c6d7",
+                "on-error": "#ffffff",
+                "surface-dim": "#d9dadc",
+                "inverse-surface": "#2f3132",
+                "on-primary-container": "#fefcff",
+                "outline": "#717786",
+                "background": "#f9f9fb",
+                "surface-container-high": "#e8e8ea",
+                "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "1rem",
+                "xl": "1.5rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Manrope"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f9f9fb;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl fixed top-0 w-full z-50 shadow-sm shadow-slate-200/50 dark:shadow-none">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">AuraQC</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 font-manrope text-sm tracking-tight py-5" href="#">Triage Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-manrope text-sm tracking-tight py-5 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors" href="#">Global Network</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search clusters..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-all duration-300 active:opacity-80 scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-all duration-300 active:opacity-80 scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 pt-20 pb-8 px-4 flex flex-col gap-2 h-screen w-64 border-r border-slate-200/50 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-950/50 z-40">
+<div class="px-4 mb-6">
+<h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Quality Control</h2>
+<p class="text-xs text-on-surface-variant/70 font-label tracking-wide uppercase">Precision Monitoring</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-blue-600 dark:text-blue-400 font-semibold bg-white dark:bg-slate-900 rounded-xl shadow-sm translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-white/80 dark:hover:bg-slate-900/80 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-manrope text-sm">Inspections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-white/80 dark:hover:bg-slate-900/80 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-manrope text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-white/80 dark:hover:bg-slate-900/80 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-manrope text-sm">Standards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-white/80 dark:hover:bg-slate-900/80 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary text-white py-3 rounded-xl font-label text-sm font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95">
+                New Report
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pl-64 pt-20 pr-4 min-h-screen">
+<div class="max-w-[1400px] mx-auto p-8">
+<!-- Summary Metrics Bar -->
+<section class="flex flex-wrap gap-8 mb-16 items-end">
+<div class="flex-1 min-w-[200px]">
+<p class="text-on-surface-variant font-label text-sm mb-1">Total Intake</p>
+<h3 class="text-5xl font-extrabold tracking-tight text-on-surface">14,208</h3>
+<div class="mt-2 flex items-center gap-2 text-xs font-label text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>12% vs last month</span>
+</div>
+</div>
+<div class="flex-1 min-w-[200px]">
+<p class="text-on-surface-variant font-label text-sm mb-1">Active Clusters</p>
+<h3 class="text-5xl font-extrabold tracking-tight text-on-surface">342</h3>
+<div class="mt-2 flex items-center gap-2 text-xs font-label text-blue-600 bg-blue-50 px-2 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs">bubble_chart</span>
+<span>4 critical priority</span>
+</div>
+</div>
+<div class="flex-1 min-w-[200px]">
+<p class="text-on-surface-variant font-label text-sm mb-1">Pending RCA</p>
+<h3 class="text-5xl font-extrabold tracking-tight text-on-surface">18</h3>
+<div class="mt-2 flex items-center gap-2 text-xs font-label text-amber-600 bg-amber-50 px-2 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs">history</span>
+<span>Average 4.2h delay</span>
+</div>
+</div>
+<div class="hidden lg:block w-48 h-24 rounded-2xl overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="Abstract data visualization with flowing blue lines on a clean white background, minimalist digital art style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkZunhIVM5LIcCjn6suIWTa9geidl9gh5JoBor1jGSD83Mzn_oQ8ITJke-U3bCKj3PSio96jbrWdcgJcEtWqi0NCvsICZpJyUwlwBd3YDRlMnJlst89Ie5tAQzXGVvRK-jrQHj8cPpSn4fDbO7LT9Em8dUBJq28-OWgH7ufKrSd79chCz1v41dcXmnIzEi66wAH8l6BUS3Q37SrntWhgacRNGSe9XvIW1dIps20GVsGOIryXCAXZD-KzXWxW3VoLJ83QJxg2abx4Xm"/>
+</div>
+</section>
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- Cluster Cards Masonry (Simplified for Flex/Grid) -->
+<div class="flex-1">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-2xl font-bold tracking-tight">Active Anomalies</h4>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-xs font-label rounded-full">All Regions</span>
+<span class="px-3 py-1 bg-surface-container-low text-xs font-label rounded-full">High Severity</span>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0px_20px_40px_rgba(26,28,29,0.04)] border border-white/50 hover:shadow-[0px_20px_40px_rgba(26,28,29,0.08)] transition-all group">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase font-label">Critical</span>
+<span class="text-xs text-on-surface-variant font-label">2h ago</span>
+</div>
+<h5 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Foreign Object - Canned Beans</h5>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">Detected in Batch #8821-X. Automated isolation protocols initiated at Plant A7.</p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a female quality assurance officer in a clean environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOnVejcpwjbmSkZSgFE37nujPij-aKYUcAAYUKDPhPr7Dinm8wjokJnywG30asZGcLBJpMrriuzC75jJ_UTOWf0miuT3-Dc1fxDRzAiehHCugj7ra8XW9w9i1I4k8VqutaPJCNrfVwOBkcpHEYofkIWhiyOzeNBiZI0Tu4uCDyKdWZ_aBNqe7WyBkZ1-211SGmVdI2BMwd8AnH63HoQzJrvjwb8jv-fgGWPjp2oQg39_PO9gDnyupWzZF_Z98k12RzM6Ehs0zohpi8"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male forensic data analyst in a brightly lit modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIPrwRjx0HYbBUDSL1-g0LuIXe0586QwIVCLXTApF2298aRMJgH8V5_6q4kxFd2zzkOLN0nsDDVrvYc-Y8aA5tFtLeQQgNWfsyUQiPZzKI_1a7mreIw4Cy4e7Lqt06nB0XpqebQtXsvUQQeUmimOOTkmtgbIrYuFxW3_xT9vLzB9xTOn6QoHXTFX3WvyfyuMFzkeLLLNlSXXxHHhf4tZn4YEz8s1LsCL51JWLvrL5MgrvLS8BsvmJ8jqgIgCXDNCcpcPsfAUtWshna"/>
+</div>
+</div>
+<span class="text-xs text-on-surface-variant font-label">+3 Analysts assigned</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0px_20px_40px_rgba(26,28,29,0.04)] border border-white/50 hover:shadow-[0px_20px_40px_rgba(26,28,29,0.08)] transition-all group">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase font-label">Warning</span>
+<span class="text-xs text-on-surface-variant font-label">5h ago</span>
+</div>
+<h5 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Sour Taste - 1% Milk</h5>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">Microbial deviation in logistics chain B. Cluster size: 42 reports across Mid-Atlantic region.</p>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mb-4">
+<div class="bg-amber-500 h-full w-[65%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-label">Investigation 65% complete</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0px_20px_40px_rgba(26,28,29,0.04)] border border-white/50 hover:shadow-[0px_20px_40px_rgba(26,28,29,0.08)] transition-all group">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase font-label">Monitoring</span>
+<span class="text-xs text-on-surface-variant font-label">12h ago</span>
+</div>
+<h5 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Seal Integrity - Greek Yogurt</h5>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">Localized issue at Pack-Line 4. No consumer impact reported; preventative maintenance scheduled.</p>
+<div class="flex items-center gap-2 mt-4 text-xs font-label text-slate-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Chicago Distribution Center</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0px_20px_40px_rgba(26,28,29,0.04)] border border-white/50 hover:shadow-[0px_20px_40px_rgba(26,28,29,0.08)] transition-all group">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-slate-100 text-slate-800 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase font-label">Closed</span>
+<span class="text-xs text-on-surface-variant font-label">1d ago</span>
+</div>
+<h5 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Label Misprint - Spicy Salsa</h5>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">RCA completed. Ink viscosity adjusted in printer B2. Corrective actions verified.</p>
+<div class="mt-4 flex items-center gap-2 text-xs font-label text-emerald-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Resolution confirmed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Feed / Sidebar Navigation Drawer Content -->
+<div class="w-full lg:w-96">
+<div class="bg-white/80 dark:bg-slate-900/80 glass-panel p-6 rounded-xl border border-white/20 shadow-2xl shadow-slate-900/10">
+<div class="mb-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+<h6 class="text-sm font-bold text-primary">QC Copilot</h6>
+</div>
+<p class="text-xs text-on-surface-variant">AI-Assisted Quality Analysis</p>
+</div>
+<div class="flex gap-4 mb-8 border-b border-surface-variant pb-2">
+<button class="text-blue-600 font-bold text-sm">Live Feed</button>
+<button class="text-slate-400 font-medium text-sm hover:text-slate-700 transition-colors">Suggestions</button>
+<button class="text-slate-400 font-medium text-sm hover:text-slate-700 transition-colors">History</button>
+</div>
+<div class="space-y-6">
+<!-- Feed Item -->
+<div class="flex gap-4 items-start relative before:absolute before:left-2 before:top-8 before:bottom-[-24px] before:w-px before:bg-slate-200">
+<div class="w-4 h-4 rounded-full bg-primary mt-1.5 flex-shrink-0 z-10"></div>
+<div>
+<p class="text-xs font-label text-on-surface font-bold">New report: Sensory - Cluster ID #AF82</p>
+<p class="text-xs text-on-surface-variant mt-1">Chicago Facility • 3 minutes ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 items-start relative before:absolute before:left-2 before:top-8 before:bottom-[-24px] before:w-px before:bg-slate-200">
+<div class="w-4 h-4 rounded-full bg-amber-400 mt-1.5 flex-shrink-0 z-10"></div>
+<div>
+<p class="text-xs font-label text-on-surface font-bold">Severity spike: Packaging Line 2</p>
+<p class="text-xs text-on-surface-variant mt-1">Atlanta Hub • 22 minutes ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 items-start relative before:absolute before:left-2 before:top-8 before:bottom-[-24px] before:w-px before:bg-slate-200">
+<div class="w-4 h-4 rounded-full bg-slate-300 mt-1.5 flex-shrink-0 z-10"></div>
+<div>
+<p class="text-xs font-label text-on-surface font-bold">Maintenance logged: HVAC System B</p>
+<p class="text-xs text-on-surface-variant mt-1">Austin Distribution • 45 minutes ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 items-start">
+<div class="w-4 h-4 rounded-full bg-slate-300 mt-1.5 flex-shrink-0 z-10"></div>
+<div>
+<p class="text-xs font-label text-on-surface font-bold">Shift handover complete: QA Team Red</p>
+<p class="text-xs text-on-surface-variant mt-1">Global HQ • 1.2 hours ago</p>
+</div>
+</div>
+</div>
+<div class="mt-12 p-4 bg-primary-fixed rounded-xl">
+<p class="text-xs font-label text-on-primary-fixed-variant font-bold mb-2">Copilot Suggestion</p>
+<p class="text-xs text-on-primary-fixed-variant leading-relaxed">
+                                Cluster "Sour Taste - 1% Milk" shows 85% correlation with Humidity Sensor #34 fluctuation at the Atlanta loading dock. Suggest immediate cold-chain audit.
+                            </p>
+<button class="mt-4 text-[10px] font-bold uppercase tracking-wider text-primary py-2 px-3 bg-white rounded-lg shadow-sm">Review Evidence</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed based on context rules, but included if primary action needed) -->
+<!-- Supressing FAB for high-density dashboard view as per design intent to minimize clutter -->
+</body></html>

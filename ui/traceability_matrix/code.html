@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraQC | Traceability Matrix</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#2d5c9d",
+                    "surface-container-low": "#f3f3f5",
+                    "primary-container": "#0070eb",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#636264",
+                    "surface-variant": "#e2e2e4",
+                    "surface": "#f9f9fb",
+                    "tertiary-fixed": "#d6e3ff",
+                    "on-surface-variant": "#414755",
+                    "primary-fixed": "#d8e2ff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#e4e2e4",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-container-highest": "#e2e2e4",
+                    "inverse-primary": "#adc6ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#fefcff",
+                    "tertiary-fixed-dim": "#a9c7ff",
+                    "secondary-fixed-dim": "#c8c6c8",
+                    "on-secondary-fixed-variant": "#474649",
+                    "on-tertiary-fixed": "#001b3d",
+                    "tertiary-container": "#4975b8",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-primary-fixed": "#001a41",
+                    "secondary": "#5f5e60",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#005bc1",
+                    "on-surface": "#1a1c1d",
+                    "on-secondary-fixed": "#1b1b1d",
+                    "secondary-container": "#e2dfe1",
+                    "inverse-on-surface": "#f0f0f2",
+                    "on-background": "#1a1c1d",
+                    "primary": "#0058bc",
+                    "surface-container": "#eeeef0",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f9f9fb",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#0e4686",
+                    "outline-variant": "#c1c6d7",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "inverse-surface": "#2f3132",
+                    "on-primary-container": "#fefcff",
+                    "outline": "#717786",
+                    "background": "#f9f9fb",
+                    "surface-container-high": "#e8e8ea",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .trace-grid {
+            background-image: radial-gradient(circle, #c1c6d7 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .implicated-pulse {
+            box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4);
+            animation: pulse-red 2s infinite ease-in-out;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+        .connection-line {
+            stroke: #c1c6d7;
+            stroke-width: 1.5;
+            fill: none;
+        }
+        .connection-line-active {
+            stroke: #ba1a1a;
+            stroke-width: 2;
+            stroke-dasharray: 4;
+            animation: dash 1s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -8; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/20 overflow-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm shadow-slate-200/50 flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">AuraQC</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-manrope text-sm tracking-tight hover:bg-slate-100/50 transition-colors px-3 py-1 rounded-lg" href="#">Dashboard</a>
+<a class="text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 font-manrope text-sm tracking-tight px-3 py-1" href="#">Inspections</a>
+<a class="text-slate-500 dark:text-slate-400 font-manrope text-sm tracking-tight hover:bg-slate-100/50 transition-colors px-3 py-1 rounded-lg" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search batch or SKU..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100/50 p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100/50 p-2 rounded-full transition-all">account_circle</button>
+</div>
+</nav>
+<!-- SideNavBar (Suppressed for immersive matrix view, using minimal variant) -->
+<aside class="fixed left-0 top-0 pt-20 pb-8 px-4 flex flex-col gap-2 h-screen w-20 border-r border-slate-200/50 bg-slate-50/50 z-40">
+<div class="flex flex-col gap-4 items-center">
+<button class="flex items-center justify-center w-12 h-12 text-slate-500 hover:bg-white/80 rounded-xl transition-all" title="Dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 text-blue-600 font-semibold bg-white rounded-xl shadow-sm transition-all" title="Inspections">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 text-slate-500 hover:bg-white/80 rounded-xl transition-all" title="Analytics">
+<span class="material-symbols-outlined">leaderboard</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 text-slate-500 hover:bg-white/80 rounded-xl transition-all" title="Standards">
+<span class="material-symbols-outlined">verified</span>
+</button>
+<div class="mt-auto">
+<button class="flex items-center justify-center w-12 h-12 text-slate-500 hover:bg-white/80 rounded-xl transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Canvas: Traceability Matrix -->
+<main class="ml-20 pt-16 h-screen w-[calc(100%-5rem)] relative trace-grid overflow-hidden bg-surface">
+<!-- Header Info Overlay -->
+<div class="absolute top-8 left-8 z-10 pointer-events-none">
+<h1 class="text-3xl font-extrabold tracking-tight text-on-surface font-headline">Traceability Matrix</h1>
+<p class="text-on-surface-variant font-label text-sm mt-1">Batch: <span class="font-bold text-primary">QC-7742-X</span> • Status: <span class="text-error font-semibold uppercase tracking-wider text-[10px]">Critical Deviation Detected</span></p>
+</div>
+<!-- Glassmorphism Controls (Top Right) -->
+<div class="absolute top-8 right-8 z-30 flex flex-col gap-3">
+<div class="bg-white/80 backdrop-blur-xl border border-white/20 p-2 rounded-2xl shadow-2xl shadow-slate-900/10 flex flex-col gap-1">
+<button class="p-2.5 hover:bg-slate-100 rounded-xl transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-600">zoom_in</span>
+</button>
+<button class="p-2.5 hover:bg-slate-100 rounded-xl transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-600">zoom_out</span>
+</button>
+<div class="h-px bg-slate-200 mx-2 my-1"></div>
+<button class="p-2.5 hover:bg-slate-100 rounded-xl transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-600">center_focus_strong</span>
+</button>
+<button class="p-2.5 hover:bg-slate-100 rounded-xl transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-600">layers</span>
+</button>
+</div>
+<button class="bg-primary hover:bg-primary-container text-white px-5 py-3 rounded-2xl shadow-lg shadow-primary/20 font-label text-sm font-semibold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">export_notes</span>
+                Generate Audit Report
+            </button>
+</div>
+<!-- Node Graph Layer (Simulated SVG + CSS Layout) -->
+<div class="relative w-full h-full p-20 flex justify-around items-center">
+<!-- SVG Connector Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none">
+<!-- Row 1 to Row 2 -->
+<path class="connection-line" d="M 350 450 L 550 350"></path>
+<path class="connection-line-active" d="M 350 450 L 550 550"></path>
+<!-- Row 2 to Row 3 -->
+<path class="connection-line-active" d="M 850 550 L 1050 550"></path>
+<path class="connection-line" d="M 850 350 L 1050 350"></path>
+<path class="connection-line" d="M 850 350 L 1050 550"></path>
+</svg>
+<!-- Column 1: Raw Materials -->
+<div class="flex flex-col gap-24">
+<div class="group relative bg-white border border-white p-5 w-64 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 font-label uppercase tracking-widest">RM-88</span>
+</div>
+<h3 class="font-bold text-on-surface">Alpha Composite</h3>
+<p class="text-xs text-on-surface-variant mt-1">Batch: B-20993</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] text-on-surface-variant font-medium">Passed Inspection</span>
+</div>
+</div>
+<div class="group relative bg-white border border-white p-5 w-64 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer implicated-pulse border-error/20">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<span class="text-[10px] font-bold text-error/60 font-label uppercase tracking-widest">RM-102</span>
+</div>
+<h3 class="font-bold text-on-surface">Catalyst-Z</h3>
+<p class="text-xs text-on-surface-variant mt-1">Batch: C-5510-A</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-[10px] text-error font-bold uppercase">Source of Anomaly</span>
+</div>
+</div>
+</div>
+<!-- Column 2: Assembly -->
+<div class="flex flex-col gap-24 translate-y-12">
+<div class="group relative bg-white border border-white p-5 w-72 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 font-label uppercase tracking-widest">ASSY-9</span>
+</div>
+<h3 class="font-bold text-on-surface">Core Module 01</h3>
+<p class="text-xs text-on-surface-variant mt-1">Operator: S. Jenkins • Station 4</p>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div class="h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+<div class="h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</div>
+<div class="group relative bg-white border-2 border-error/30 p-5 w-72 rounded-xl shadow-2xl transition-all duration-300 cursor-pointer">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="text-[10px] font-bold text-error/60 font-label uppercase tracking-widest">ASSY-12</span>
+</div>
+<h3 class="font-bold text-on-surface">Thermal Housing</h3>
+<p class="text-xs text-on-surface-variant mt-1">Implicated by Catalyst-Z batch</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-[9px] text-on-error-container font-bold">RECALL REQ</span>
+<span class="px-2 py-0.5 rounded-full bg-amber-100 text-[9px] text-amber-800 font-bold">12 UNITS</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Final Product -->
+<div class="flex flex-col gap-24">
+<div class="group relative bg-white border border-white p-5 w-64 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer opacity-60">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="package_2">package_2</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 font-label uppercase tracking-widest">SKU-A</span>
+</div>
+<h3 class="font-bold text-on-surface">Aura G1 Phone</h3>
+<p class="text-xs text-on-surface-variant mt-1">Region: APAC Delivery</p>
+</div>
+<div class="group relative bg-slate-900 text-white p-5 w-64 rounded-xl shadow-2xl transition-all duration-300 cursor-pointer scale-105">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="inventory" style="font-variation-settings: 'FILL' 1;">inventory</span>
+</div>
+<span class="text-[10px] font-bold text-white/40 font-label uppercase tracking-widest">SKU-B</span>
+</div>
+<h3 class="font-bold text-white">Aura G1 Pro</h3>
+<p class="text-xs text-white/60 mt-1">Batch: QC-7742-X</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="text-[10px] font-bold text-error uppercase tracking-widest">Quarantined</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- NavigationDrawer (QC Copilot) -->
+<div class="fixed right-4 top-20 bottom-4 w-80 rounded-3xl border border-white/20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl shadow-slate-900/10 z-40 flex flex-col p-6 animate-in slide-in-from-right-full duration-500">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden">
+<img alt="Copilot AI" class="w-full h-full object-cover" data-alt="vibrant abstract glowing orb of blue and white light on a dark background representing artificial intelligence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFkhf_iG2NFd1gHdQcmPIXCNnyzO2jei0vLa5sCnXJDUJCUBFtZ6f1Iqlo4uUBbYWAJr4TEouWnpiBA_wMswYB5kWbmlZkQydQY13pMZbRD7TrU9QAazZWv354xzHVoiJJu813t2JoidKgXkMi54J-jPwY2wfb5bWfWu8wCNa37qLU92sNLpJRoUUknlWYNWfS9LeNj83aEH3vwSVfFtDMzb3ernpx8zO64dZiMijYCWnrOzTgMbTFbIFbKR1s8tks3ibJIwg8gkkc"/>
+</div>
+<div>
+<h2 class="text-sm font-bold text-blue-600">QC Copilot</h2>
+<p class="text-[10px] text-slate-500">AI-Assisted Quality Analysis</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 mb-8">
+<button class="flex items-center gap-3 p-3 text-blue-600 font-bold bg-blue-50/50 dark:bg-blue-900/20 rounded-lg transition-all text-sm">
+<span class="material-symbols-outlined text-lg">lightbulb</span>
+                    Suggestions
+                </button>
+<button class="flex items-center gap-3 p-3 text-slate-500 hover:text-slate-700 transition-all text-sm">
+<span class="material-symbols-outlined text-lg">sensors</span>
+                    Live Feed
+                </button>
+<button class="flex items-center gap-3 p-3 text-slate-500 hover:text-slate-700 transition-all text-sm">
+<span class="material-symbols-outlined text-lg">history</span>
+                    History
+                </button>
+</div>
+<div class="mt-auto">
+<div class="p-4 bg-surface-container-low rounded-2xl">
+<p class="text-xs font-semibold text-on-surface mb-2">Impact Analysis</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                        Batch C-5510-A shows a 14% deviation in purity. 
+                        <span class="text-error font-bold">1,240 downstream units</span> may be affected. Suggest immediate quarantine of Zone B.
+                    </p>
+<button class="mt-4 w-full py-2 bg-on-surface text-surface rounded-xl text-xs font-bold hover:opacity-90 transition-all">
+                        Execute Quarantine
+                    </button>
+</div>
+</div>
+</div>
+<!-- Legend (Bottom Right) -->
+<div class="absolute bottom-8 left-8 flex gap-6 bg-white/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/40">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-600">Normal</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-600">Suspect</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-600">Implicated</span>
+</div>
+</div>
+</main>
+</body></html>

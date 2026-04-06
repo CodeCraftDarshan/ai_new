@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cluster Investigation - Clean Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Cabinet Grotesk';
+            src: url('https://fonts.cdnfonts.com/s/71201/CabinetGrotesk-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Switzer';
+            src: url('https://fonts.cdnfonts.com/s/71201/Switzer-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Switzer';
+            src: url('https://fonts.cdnfonts.com/s/71201/Switzer-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'JetBrains Mono';
+            src: url('https://fonts.cdnfonts.com/s/16386/JetBrainsMono-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        body {
+            font-family: 'Switzer', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cabinet Grotesk', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-soft {
+            box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.04);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1E3A8A",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#151121",
+                        surface: "#FFFFFF",
+                        text: "#0F172A",
+                        muted: "#64748B",
+                        accent: "#0284C7",
+                        danger: "#E11D48",
+                    },
+                    fontFamily: {
+                        display: ["Cabinet Grotesk", "sans-serif"],
+                        body: ["Switzer", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        sm: "0.375rem",
+                        md: "0.75rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    boxShadow: {
+                        soft: "0 4px 24px -4px rgba(15, 23, 42, 0.04)",
+                        hover: "0 10px 30px -4px rgba(15, 23, 42, 0.08)"
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light text-text min-h-screen flex flex-col overflow-x-hidden antialiased">
+<!-- Top Navigation Bar (Shared Component) -->
+<div class="relative flex h-auto w-full flex-col bg-surface group/design-root overflow-x-hidden border-b border-solid border-b-[#E2E8F0] shadow-soft shrink-0">
+<div class="layout-container flex h-full grow flex-col w-full">
+<header class="flex items-center justify-between whitespace-nowrap px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4 text-text">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-text text-xl font-display font-bold leading-tight tracking-[-0.015em]">Clean Workspace</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-8">
+<a class="text-text text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-medium leading-normal border-b-2 border-primary pb-1" href="#">Investigations</a>
+<a class="text-text text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+</div>
+</header>
+</div>
+</div>
+<!-- Main Content Layout -->
+<main class="flex-1 flex w-full max-w-7xl mx-auto overflow-hidden">
+<!-- Left Sidebar (300px) -->
+<aside class="w-[300px] shrink-0 border-r border-[#E2E8F0] bg-surface h-[calc(100vh-73px)] overflow-y-auto scrollbar-hide shadow-soft z-10 flex flex-col p-6">
+<div class="mb-8">
+<button class="flex items-center gap-2 text-muted hover:text-text transition-colors mb-6 text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    Back to Dashboard
+                </button>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-[#FEE2E2] text-[#991B1B] rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+<span class="size-2 rounded-full bg-[#991B1B]"></span>
+                    Critical Anomaly
+                </div>
+<h1 class="font-display text-2xl font-bold leading-tight text-text mb-2">Foreign Object - Canned Beans</h1>
+<p class="text-sm text-muted">Active Cluster Investigation • ID: #CI-8942</p>
+</div>
+<div class="space-y-6 flex-1">
+<!-- Metadata Block -->
+<div class="bg-background-light rounded-md p-4 space-y-4">
+<div class="flex justify-between items-center border-b border-[#E2E8F0] pb-3">
+<span class="text-sm text-muted">First Reported</span>
+<span class="text-sm font-medium text-text">Oct 24, 2023</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#E2E8F0] pb-3">
+<span class="text-sm text-muted">Total Complaints</span>
+<span class="text-sm font-medium text-text">84</span>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<span class="text-sm text-muted">Affected SKUs</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface border border-[#E2E8F0] rounded text-xs font-mono text-text">CB-15-ORG</span>
+<span class="px-2 py-1 bg-surface border border-[#E2E8F0] rounded text-xs font-mono text-text">CB-15-LOW</span>
+</div>
+</div>
+</div>
+<!-- Geographic Distribution -->
+<div class="space-y-3">
+<h3 class="text-sm font-medium text-text uppercase tracking-wider">Geographic Heatmap</h3>
+<div class="w-full aspect-[4/3] rounded-md overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9] relative">
+<img alt="Stylized map of the United States with heat map overlays showing complaint clusters primarily in the Northeast" class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="Stylized light gray map of the United States with subtle red heat map overlays indicating complaint clusters concentrated in the Northeast region" data-location="United States" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDHGILINks0NbwXWuJb9SON41Dvz-OYUWuhIpC7BTBIqxRGlg8umyDYzVyvN_VXZ9irSEYknN2Zz9pwkGbH06g1fmPgDqxoLRp6GKBvTh6eCVCFDChzI4JbtxFjW9MKJ1mJ1asQDqbk9LydCfxJzgHTactmUqjyRHByqq1FCff4gfW-P7dCgg0jswCoqVCseggtjnBIKYqTRxwT5HNVzA75ORi902B6GzEZN1DYj9h5ikP-C1sYB0cnBnA0L1GKKfDFnHhbflDzkNq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent flex items-end p-3">
+<span class="text-xs text-white font-medium drop-shadow-md">Northeast concentration</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 h-[calc(100vh-73px)] overflow-y-auto bg-background-light p-8 flex flex-col gap-6 relative">
+<!-- AI Summary Block -->
+<div class="bg-[#F0F9FF] rounded-xl p-6 border border-[#BAE6FD] shadow-sm flex items-start gap-5">
+<div class="size-10 rounded-full bg-accent text-white flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div class="flex-1">
+<h3 class="font-display text-lg font-bold text-[#0369A1] mb-2">AI Cluster Summary</h3>
+<p class="text-[15px] text-[#0C4A6E] leading-relaxed">
+                        84 complaints mention 'foreign object' or 'hard piece' in 15oz Canned Beans across two SKUs. 90% localized to Northeast distribution channels over the last 72 hours. Initial NLP analysis suggests the objects are small, metallic shards.
+                    </p>
+</div>
+<button class="shrink-0 bg-primary hover:bg-[#152C6B] text-white px-6 py-3 rounded-md font-medium text-sm transition-all shadow-md flex items-center gap-2 hover:shadow-lg hover:-translate-y-0.5">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                    Run AI Root Cause Analysis
+                </button>
+</div>
+<!-- Tabbed Interface -->
+<div class="border-b border-[#E2E8F0] mt-2">
+<nav class="flex gap-8 px-2">
+<button class="py-3 px-1 text-sm font-medium border-b-2 border-primary text-primary">Overview</button>
+<button class="py-3 px-1 text-sm font-medium border-b-2 border-transparent text-muted hover:text-text transition-colors">Raw Data</button>
+<button class="py-3 px-1 text-sm font-medium border-b-2 border-transparent text-muted hover:text-text transition-colors">Distribution</button>
+</nav>
+</div>
+<!-- Evidence Grid (Masonry Layout) -->
+<div class="columns-1 md:columns-2 xl:columns-3 gap-6 space-y-6 pb-12">
+<!-- Ticket Card 1 -->
+<div class="break-inside-avoid bg-surface rounded-md p-5 shadow-soft border border-[#E2E8F0] hover:shadow-hover transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-mono text-muted">TKT-8921</span>
+<span class="text-xs bg-background-light px-2 py-1 rounded text-text">Oct 26, 10:42 AM</span>
+</div>
+<p class="text-sm text-text leading-relaxed mb-4">"Found a sharp piece of metal while eating my beans. Luckily I didn't swallow it. Completely unacceptable."</p>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1 text-xs text-muted bg-[#F1F5F9] px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">sell</span>
+                            CB-15-ORG
+                        </span>
+<span class="inline-flex items-center gap-1 text-xs text-[#991B1B] bg-[#FEE2E2] px-2 py-1 rounded">
+                            High Severity
+                        </span>
+</div>
+</div>
+<!-- Photo Evidence Card -->
+<div class="break-inside-avoid bg-surface rounded-md p-3 shadow-soft border border-[#E2E8F0] hover:shadow-hover transition-shadow group cursor-pointer">
+<div class="relative rounded overflow-hidden aspect-square mb-3 bg-background-light">
+<img alt="Close up photo uploaded by customer showing an open can of beans" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close-up snapshot of an opened tin can of beans on a kitchen counter under harsh indoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1e6J9YkboD-WfXnfEWYezlBho3Fwo7BzjvaECzkDp5UzQyVuED8cH8S4lvv5A0T9mX1sBgwodbhr2wFOuxYTLZKCYP4phZ1Ipl8Ne8Ld876pDzx_ObHDYrJk20jl0ddRzrXSt15hSpLCvLGNp49VSdIm-BG05129E6jdOkFVhcXBLXAMvk4z0KbGXozqnBA_eZ_F57VCXQv_Sm81JOduJMeMhulrrt9QIV-6NZ0Q5dKcfc5sZIdJXis84W9qs0h-r4pVvY6RKwAAP"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+</div>
+</div>
+<div class="px-2 pb-1">
+<div class="flex justify-between items-center">
+<span class="text-xs font-mono text-muted">IMG-402</span>
+<span class="text-xs text-text">Source: Web Form</span>
+</div>
+</div>
+</div>
+<!-- Ticket Card 2 -->
+<div class="break-inside-avoid bg-surface rounded-md p-5 shadow-soft border border-[#E2E8F0] hover:shadow-hover transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-mono text-muted">TKT-8894</span>
+<span class="text-xs bg-background-light px-2 py-1 rounded text-text">Oct 25, 03:15 PM</span>
+</div>
+<p class="text-sm text-text leading-relaxed mb-4">"There was something hard in the can, almost broke a tooth. Need someone to call me back immediately."</p>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1 text-xs text-muted bg-[#F1F5F9] px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">sell</span>
+                            CB-15-LOW
+                        </span>
+</div>
+</div>
+<!-- Ticket Card 3 -->
+<div class="break-inside-avoid bg-surface rounded-md p-5 shadow-soft border border-[#E2E8F0] hover:shadow-hover transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-mono text-muted">TKT-8850</span>
+<span class="text-xs bg-background-light px-2 py-1 rounded text-text">Oct 24, 08:20 AM</span>
+</div>
+<p class="text-sm text-text leading-relaxed mb-4">"Opened the can and noticed a strange metallic smell, poured it out and saw what looked like a machine screw at the bottom."</p>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1 text-xs text-muted bg-[#F1F5F9] px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">sell</span>
+                            CB-15-ORG
+                        </span>
+<span class="inline-flex items-center gap-1 text-xs text-[#991B1B] bg-[#FEE2E2] px-2 py-1 rounded">
+                            High Severity
+                        </span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

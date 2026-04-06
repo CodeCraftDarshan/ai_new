@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resolution Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700&amp;family=Switzer:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#1E3A8A",
+          "background-light": "#F8FAFC",
+          "background-dark": "#151121",
+          "surface": "#FFFFFF",
+          "text-main": "#0F172A",
+          "muted": "#64748B",
+          "accent": "#0284C7",
+          "danger": "#E11D48",
+          "success": "#059669",
+          "border-color": "#E2E8F0"
+        },
+        fontFamily: {
+          "display": ["Cabinet Grotesk", "sans-serif"],
+          "body": ["Switzer", "sans-serif"],
+          "mono": ["JetBrains Mono", "monospace"]
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "sm": "6px",
+          "md": "12px",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        boxShadow: {
+          "soft": "0 4px 24px -4px rgba(15, 23, 42, 0.04)"
+        }
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Switzer', sans-serif;
+    background-color: theme('colors.background-light');
+    color: theme('colors.text-main');
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cabinet Grotesk', sans-serif;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* Custom Checkbox Styles */
+  .task-checkbox:checked + p {
+    text-decoration: line-through;
+    color: theme('colors.muted');
+  }
+  
+  .rich-text-editor [contenteditable="true"]:empty:before {
+    content: attr(placeholder);
+    color: theme('colors.muted');
+    pointer-events: none;
+    display: block; /* For Firefox */
+  }
+</style>
+</head>
+<body class="min-h-screen bg-background-light flex flex-col items-center py-10 px-4">
+<!-- Focused View Header (Back to Main) -->
+<header class="w-full max-w-[800px] mb-8 flex items-center justify-between">
+<button class="flex items-center gap-2 text-muted hover:text-text-main transition-colors font-medium text-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+      Back to Investigation
+    </button>
+<div class="text-sm text-muted mono">Batch ID: <span class="text-text-main font-medium">B-992-X</span></div>
+</header>
+<!-- Main Content Area -->
+<main class="w-full max-w-[800px] bg-surface rounded-md shadow-soft border border-border-color overflow-hidden">
+<!-- Header Section -->
+<div class="p-8 border-b border-border-color">
+<h1 class="text-3xl font-display font-bold text-text-main mb-2">Resolution Hub</h1>
+<p class="text-muted text-[15px]">Execute corrective actions for anomaly: Foreign Object - Canned Beans.</p>
+</div>
+<div class="p-8 space-y-10">
+<!-- Action Checklist -->
+<section>
+<h2 class="text-xl font-display font-bold text-text-main mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="checklist">checklist</span>
+          Action Checklist
+        </h2>
+<div class="bg-background-light rounded-sm border border-border-color p-4 space-y-1">
+<label class="flex items-center gap-4 p-3 hover:bg-surface rounded transition-colors cursor-pointer group">
+<input checked="" class="task-checkbox h-[24px] w-[24px] rounded border-border-color text-success focus:ring-success/20 transition-all cursor-pointer" type="checkbox"/>
+<p class="text-[15px] select-none transition-colors">Quarantine Inventory (Northeast DC)</p>
+</label>
+<label class="flex items-center gap-4 p-3 hover:bg-surface rounded transition-colors cursor-pointer group">
+<input class="task-checkbox h-[24px] w-[24px] rounded border-border-color text-success focus:ring-success/20 transition-all cursor-pointer" type="checkbox"/>
+<p class="text-[15px] text-text-main select-none transition-colors">Notify Supplier (AgriCorp Ltd)</p>
+</label>
+<label class="flex items-center gap-4 p-3 hover:bg-surface rounded transition-colors cursor-pointer group">
+<input class="task-checkbox h-[24px] w-[24px] rounded border-border-color text-success focus:ring-success/20 transition-all cursor-pointer" type="checkbox"/>
+<p class="text-[15px] text-text-main select-none transition-colors">Draft Recall Notice</p>
+</label>
+</div>
+</section>
+<!-- Draft Editor -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-display font-bold text-text-main flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="edit_document">edit_document</span>
+            Draft Supplier Notice
+          </h2>
+<span class="text-[13px] bg-accent/10 text-accent px-2 py-1 rounded-full font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span> AI Drafted
+          </span>
+</div>
+<div class="border border-border-color rounded-sm overflow-hidden flex flex-col rich-text-editor">
+<!-- Toolbar -->
+<div class="bg-background-light border-b border-border-color p-2 flex gap-1">
+<button class="p-1.5 text-muted hover:text-text-main hover:bg-border-color/50 rounded transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="format_bold">format_bold</span></button>
+<button class="p-1.5 text-muted hover:text-text-main hover:bg-border-color/50 rounded transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="format_italic">format_italic</span></button>
+<button class="p-1.5 text-muted hover:text-text-main hover:bg-border-color/50 rounded transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="format_underlined">format_underlined</span></button>
+<div class="w-px bg-border-color mx-1 my-1"></div>
+<button class="p-1.5 text-muted hover:text-text-main hover:bg-border-color/50 rounded transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="format_list_bulleted">format_list_bulleted</span></button>
+<button class="p-1.5 text-muted hover:text-text-main hover:bg-border-color/50 rounded transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="format_list_numbered">format_list_numbered</span></button>
+</div>
+<!-- Edit Area -->
+<div class="p-5 min-h-[200px] text-[15px] leading-relaxed focus:outline-none" contenteditable="true">
+<p class="mb-4">URGENT: Quality Control Notice - Batch B-992-X</p>
+<p class="mb-4">Dear AgriCorp Quality Team,</p>
+<p class="mb-4">We are writing to notify you of a critical anomaly detected in our latest intake. Our system has flagged 84 complaints regarding "foreign objects (glass)" in Canned Beans traced back to Batch B-992-X supplied by your facility.</p>
+<p class="mb-4">Immediate actions required:</p>
+<ul class="list-disc pl-5 mb-4">
+<li>Halt distribution of any remaining stock from Batch B-992-X.</li>
+<li>Initiate a root cause investigation on line 4 of your processing facility.</li>
+<li>Provide an incident report within 24 hours.</li>
+</ul>
+<p>We have preemptively quarantined affected inventory in our Northeast DC.</p>
+</div>
+</div>
+</section>
+<!-- Execution Log -->
+<section>
+<h2 class="text-xl font-display font-bold text-text-main mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-muted" data-icon="history">history</span>
+          Execution Log
+        </h2>
+<div class="space-y-4">
+<div class="flex gap-3 text-[13px]">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-success mt-1.5"></div>
+<div class="w-px h-full bg-border-color my-1"></div>
+</div>
+<div>
+<p class="text-text-main"><span class="font-medium">System</span> completed <span class="font-medium">Quarantine Inventory</span></p>
+<p class="text-muted">Today, 10:42 AM</p>
+</div>
+</div>
+<div class="flex gap-3 text-[13px]">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-border-color mt-1.5"></div>
+</div>
+<div>
+<p class="text-muted">Awaiting further actions...</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<div class="bg-background-light p-6 border-t border-border-color flex justify-between items-center">
+<button class="text-muted hover:text-text-main font-medium text-sm transition-colors">Save Draft</button>
+<button class="bg-danger hover:bg-[#BE123C] text-surface px-6 py-2.5 rounded-sm font-medium text-sm flex items-center gap-2 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+        Send &amp; Lock Batch
+      </button>
+</div>
+</main>
+</body></html>
